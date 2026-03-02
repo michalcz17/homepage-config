@@ -1,0 +1,28 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/bookmarks
+
+- Entertainment:
+    - Nebula:
+        - icon: /icons/nebula.ico
+          description: Streaming service
+          href: https://nebula.tv
+    - Reddit:
+        - icon: sh-reddit
+          description: Social media platform
+          href: https://reddit.com
+    - Rest & Sleep:
+        - abbr: RS
+          description: Relaxing site with music
+          href: https://rest-and-sleep.trixycz.eu/
+
+- Useful Links:
+    - Gmail:
+        - icon: sh-gmail
+          description: Google Mail Inbox
+          href: https://mail.google.com/mail/u/0/#inbox
+    - OpenRailwayMap:
+        - icon: /icons/openrailwaymap.png
+          description: Railway map
+          href: https://openrailwaymap.app
+

@@ -1,0 +1,351 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/services/
+
+- Dashboard:
+    - Dashboard Left Container:
+      - Kalendář Container:
+        - Kalendář:
+            icon: sh-google-calendar
+            widget:
+              type: calendar
+              firstDayInWeek: monday
+              view: monthly
+              showTime: true
+              timezone: Europe/Prague
+              integrations:
+                - type: radarr
+                  service_group: Dashboard Right Container
+                  service_name: Radarr
+                  color: amber
+                  baseUrl: https://<SERVER IP>
+                  params:
+                    unmonitored: true
+                - type: sonarr
+                  service_group: Dashboard Right Container
+                  service_name: Sonarr
+                  color: teal
+                  baseUrl: https://<SERVER IP>
+                  params:
+                    unmonitored: true
+                - type: ical
+                  url: https://calendar.google.com/calendar/ical/<PRIVATE iCAL URL>/basic.ics
+                  name: Google Kalendář
+                  color: sky
+        - Agenda:
+            icon: sh-google-calendar
+            widget:
+              type: calendar
+              view: agenda
+              maxEvents: 5
+              showTime: true
+              integrations:
+                - type: radarr
+                  service_group: Dashboard Right Container
+                  service_name: Radarr
+                  color: amber
+                  baseUrl: https://<SERVER IP>
+                  params:
+                    unmonitored: true
+                - type: sonarr
+                  service_group: Dashboard Right Container
+                  service_name: Sonarr
+                  color: teal
+                  baseUrl: https://<SERVER IP>
+                  params:
+                    unmonitored: true
+                - type: ical
+                  url: https://calendar.google.com/calendar/ical/<PRIVATE iCAL URL>/basic.ics
+                  name: Google Kalendář
+                  color: sky
+      - Info:
+        - Monitor:
+            description: Uptime Kuma
+            icon: sh-uptime-kuma
+            href: http://<SERVER IP>/status/all
+            siteMonitor: http://<SERVER IP>
+            widget:
+              type: uptimekuma
+              url: http://<SERVER IP>
+              slug: all
+              highlight:
+                down:
+                  numeric:
+                    - level: danger
+                      when: gte
+                      value: 1
+                    - level: good
+                      when: eq
+                      value: 0
+                uptime:
+                  string:
+                    - level: danger
+                      when: regex
+                      value: ^(?:[0-8]?\d%)$
+                    - level: warn
+                      when: regex
+                      value: ^(?:9[0-8]%)$
+                    - level: good
+                      when: regex
+                      value: ^(?:99%|100%)$
+                incident:
+                  string:
+                    - level: danger
+                      when: regex
+                      value: .
+        - Vikunja:
+            description: Notes
+            icon: sh-vikunja
+            href: http://<SERVER IP>/
+            siteMonitor: http://<SERVER IP>
+            widget:
+              type: vikunja
+              url: http://<SERVER IP>
+              fields: ["tasks7d", "tasksOverdue", "tasksInProgress"]
+              key: <API KEY>
+              version: 2
+              enableTaskList: true
+    - Dashboard Right Container:
+      - Radarr:
+          description: Movies downloader
+          icon: sh-radarr
+          href: http://<SERVER IP>/
+          siteMonitor: http://<SERVER IP>
+          widget:
+            type: radarr
+            url: http://<SERVER IP>
+            key: <API KEY>
+      - Sonarr:
+          description: TV series downloader
+          icon: sh-sonarr
+          href: http://<SERVER IP>/
+          siteMonitor: http://<SERVER IP>
+          widget:
+            type: sonarr
+            url: http://<SERVER IP>
+            key: <API KEY>
+      - Jellyfin:
+          description: Movies & TV series streaming platform
+          icon: sh-jellyfin
+          href: http://<SERVER IP>/
+          siteMonitor: http://<SERVER IP>
+          widget:
+            type: jellyfin
+            url: http://<SERVER IP>
+            key: <API KEY>
+            fields: ["movies", "series", "songs"]
+            enableBlocks: true
+            enableUser: true
+            enableEpisodeNumber: true
+            enableMediaControl: false
+            expandOneStreamToTwoRows: false
+      - Jellyseerr:
+          description: Requests for Jellyfin
+          icon: sh-jellyseerr
+          href: http://<SERVER IP>/
+          siteMonitor: http://<SERVER IP>
+          widget:
+            type: jellyseerr
+            url: http://<SERVER IP>
+            key: <API KEY>
+      - qBittorrent:
+          description: Torrent client
+          icon: sh-qbittorrent
+          href: http://<SERVER IP>
+          siteMonitor: http://<SERVER IP>
+          widget:
+            type: qbittorrent
+            url: http://<SERVER IP>
+            username: <USERNAME>
+            password: <PASSWORD>
+      - Free Games:
+          description: Free Games on Steam & Epic Games
+          icon: sh-steamdb
+          widget:
+            type: customapi
+            url: https://www.gamerpower.com/api/filter?platform=epic-games-store.steam&type=game
+            display: dynamic-list
+            mappings:
+              name: title
+              label: end_date
+              limit: 5
+              target: https://www.gamerpower.com/open/{id}
+      - FreshRSS:
+          description: RSS news
+          icon: sh-freshrss
+          href: http://<SERVER IP>
+          widget:
+            type: freshrss
+            url: http://<SERVER IP>
+            username: <USERNAME>
+            password: <PASSWORD>
+
+- Notifications:
+    - Messages Group:
+      - Messages:
+          description: Gotify
+          icon: sh-gotify
+          widget:
+            type: customapi
+            url: http://<SERVER IP>/application/3/message
+            refreshInterval: 10000
+            username: <USERNAME>
+            password: <PASSWORD>
+            method: GET
+            headers:
+              X-Gotify-Key: <API KEY>
+            display: dynamic-list
+            mappings:
+              items: messages
+              name: title
+              label: message
+              limit: 3
+              format: text
+    - Kuma Maintance/Incident Group:
+      - Maintance:
+          description: Uptime Kuma Maintance list
+          icon: sh-uptime-kuma
+          href: http://<SERVER IP>/status/all
+          widget:
+            type: customapi
+            url: http://<SERVER IP>/api/status-page/all
+            display: dynamic-list
+            mappings:
+              items: maintenanceList
+              name: title
+              label: description
+              limit: 3
+              format: text
+      - Incident:
+          description: Uptime Kuma Incident
+          icon: sh-uptime-kuma
+          href: http://<SERVER IP>/status/all
+          widget:
+            type: customapi
+            url: http://<SERVER IP>/api/status-page/all
+            display: list
+            mappings:
+              - field: incident.title
+                label: Název
+                format: text
+              - field: incident.content
+                label: Informace
+                format: text
+              - field: incident.createdDate
+                label: Založeno
+                format: text
+              - field: incident.lastUpdatedDate
+                label: Poslední update
+                format: text
+
+- Resources:
+  - Info:
+      href: http://<SERVER IP:PORT>/
+      widget:
+        type: glances
+        url: http://<SERVER IP:PORT>
+        username: <USERNAME>
+        password: <PASSWORD>
+        version: 4
+        metric: info
+  - CPU:
+      widget:
+        type: glances
+        url: http://<SERVER IP:PORT>
+        username: <USERNAME>
+        password: <PASSWORD>
+        version: 4
+        metric: process
+  - Network VLAN 90:
+      widget:
+        type: glances
+        url: http://<SERVER IP:PORT>
+        username: <USERNAME>
+        password: <PASSWORD>
+        version: 4
+        metric: network:eth0
+  - Network VLAN 80:
+      widget:
+        type: glances
+        url: http://<SERVER IP:PORT>
+        username: <USERNAME>
+        password: <PASSWORD>
+        version: 4
+        metric: network:eth1
+
+- Network:
+  - R-GW-1:
+      description: Router
+      icon: sh-mikrotik
+      href: http://<ROUTER IP>
+      ping: <ROUTER IP>
+      widget:
+        type: mikrotik
+        url: http://<ROUTER IP>
+        username: <USERNAME>
+        password: <PASSWORD>
+        highlight:
+          numberOfLeases:
+            numeric:
+              - level: danger
+                when: gte
+                value: 50
+              - level: warn
+                when: between
+                min: 35
+                max: 49
+              - level: good
+                when: lt
+                value: 34
+          cpuLoad:
+            string:
+              - level: danger
+                when: regex
+                value: ^(?:9[1-9]%|100%)$
+              - level: warn
+                when: regex
+                value: ^(?:7[1-9]%|8[0-9]%|90%)$
+              - level: good
+                when: regex
+                value: ^(?:[0-9]%|[1-6][0-9]%|70%)$
+          memoryUsed:
+            string:
+              - level: danger
+                when: regex
+                value: ^(?:9[1-9]%|100%)$
+              - level: warn
+                when: regex
+                value: ^(?:7[1-9]%|8[0-9]%|90%)$
+              - level: good
+                when: regex
+                value: ^(?:[0-9]%|[1-6][0-9]%|70%)$
+- Homepage:
+  - Bookmarks:
+    - Homepage:
+        icon: sh-homepage
+        description: Homepage
+        href: https://gethomepage.dev/
+    - settings.yaml:
+        icon: sh-homepage
+        description: Settings config
+        href: https://gethomepage.dev/configs/settings/
+    - bookmarks.yaml:
+        icon: sh-homepage
+        description: Bookmarks setup
+        href: https://gethomepage.dev/configs/bookmarks/
+    - services.yaml:
+        icon: sh-homepage
+        description: Services setup
+        href: https://gethomepage.dev/configs/services/
+    - Service Widgets:
+        icon: sh-homepage
+        description: Available service widgets
+        href: https://gethomepage.dev/widgets/services/
+    - Github Repository:
+        icon: sh-github
+        description: Homepage Github Repository
+        href: https://github.com/gethomepage/homepage
+    - selfh.st icons:
+        icon: sh-selfh-st
+        description: selfh.st Icons
+        href: https://selfh.st/icons/

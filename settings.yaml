@@ -1,0 +1,85 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/settings/
+
+### Basic ###
+
+title: Home | TrixyCZ
+favicon: /images/trixycz-logo-icon.svg
+#language: cs
+
+disableIndexing: true
+
+providers:
+  openweathermap: openweathermapapikey
+  weatherapi: weatherapiapikey
+
+pwa:
+  icons:
+    - src: /images/trixycz-logo-icon.svg
+      type: image/png
+      sizes: 512x512
+  shortcuts:
+    - name: Dashboard
+      url: "/#dashboard"
+    - name: Monitor
+      url: "/#monitor"
+    - name: Homepage
+      url: "/#homepage"
+  name: Homepage
+
+### Design ###
+
+theme: dark
+color: blue
+cardBlur: sm
+
+headerStyle: boxed
+
+background:
+  image: /images/background.jpg
+
+layout:
+  Dashboard:
+    tab: Dashboard
+    style: row
+    columns: 2
+    Dashboard Left Container:
+      header: false
+      style: row
+      columns: 2
+      Kalendář Container:
+        style: column
+        header: false
+      Info:
+        style: column
+        header: false
+    Dashboard Right Container:
+      header: false
+      style: row
+      columns: 2
+      useEqualHeights: true
+  Notifications:
+    tab: Monitor
+    style: row
+    columns: 2
+    useEqualHeights: true
+    Kuma Maintance/Incident Group:
+      header: false
+      style: column
+    Messages Group:
+      header: false
+      style: column
+  Resources:
+    tab: Monitor
+    style: row
+    columns: 4
+  Network:
+    tab: Monitor
+    style: row
+    columns: 4
+  Homepage:
+    tab: Homepage
+    header: false
+    style: row
+    columns: 4
